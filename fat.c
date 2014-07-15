@@ -770,11 +770,10 @@ free:
 int
 tryclear(struct bootblock* boot, struct cluster_chain_descriptor *fat, cl_t head, cl_t *trunc)
 {
-	fsck_debug("fat:%p ,head :%d ,trunc :%d \n",fat,head,*trunc);
-	if(!fat || !trunc){
-		pwarn("%s :null pointer\n",__func__);
+	if(!fat || !trunc)
 		return FSERROR;
-	}
+
+	fsck_debug("fat:%p ,head :%d ,trunc :%d \n", fat, head, *trunc);
 	if (ask(1, "Clear chain starting at %u", head)) {
 		clearchain(boot,fat, head);
 		return FSFATMOD;
