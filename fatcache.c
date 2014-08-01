@@ -162,11 +162,12 @@ void Dump_fatentry(struct cluster_chain_descriptor *fat)
  */
 int add_fatcache_To_ClusterChain(struct cluster_chain_descriptor *fatentry ,struct fatcache *new)
 {
-	struct fatcache *cache = fatentry->child;
-	if(!fatentry || !new){
-		fsck_warn("%s:NULL pointer\n",__func__);
+	struct fatcache *cache;
+
+	if(!fatentry || !new)
 		return -1;
-	}
+
+	cache = fatentry->child;
 	/*NULL*/
 	if(!cache){
 		fatentry->child = new;
