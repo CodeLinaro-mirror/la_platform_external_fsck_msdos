@@ -107,3 +107,6 @@ le32dec(const void *pp)
 
 	return (((unsigned)p[3] << 24) | (p[2] << 16) | (p[1] << 8) | p[0]);
 }
+
+// In FreeBSD's <sys/cdefs.h>.
+#define __nonstring __attribute__((__nonstring__))
